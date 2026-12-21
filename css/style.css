@@ -1,0 +1,478 @@
+/* =========================================
+   Índice
+   1. Variables y estilos base
+   2. Componentes reutilizables
+   3. Header
+   4. Hero
+   5. Soluciones
+   6. Footer
+   7. Media queries (mobile first)
+   ========================================= */
+
+
+/* ===== 1. Variables y estilos base ===== */
+
+:root {
+    --color-fondo: #000000;
+    --color-superficie: #1f1f1f;
+    --color-superficie-hover: #333333;
+    --color-texto: #ffffff;
+    --color-texto-suave: #a8a8a8;
+    --fuente: "Inter", "Roboto", Arial, sans-serif;
+    --radio: 8px;
+    --radio-boton: 999px;
+    --ancho-maximo: 1376px;
+    --alto-header: 64px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+a:focus-visible,
+.menu-control:focus-visible + .menu-boton {
+    outline: 2px solid var(--color-texto);
+    outline-offset: 3px;
+}
+
+
+/* ===== 2. Componentes reutilizables ===== */
+
+.contenedor {
+    width: 100%;
+    max-width: calc(var(--ancho-maximo) + 40px);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 20px;
+    border-radius: var(--radio-boton);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.boton--claro {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+.boton--claro:hover {
+    background-color: #d9d9d9;
+}
+
+.boton--oscuro {
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+}
+
+.boton--oscuro:hover {
+    background-color: var(--color-superficie-hover);
+}
+
+.boton-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 1.125rem;
+    cursor: pointer;
+}
+
+
+/* ===== 3. Header ===== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-fondo);
+}
+
+.header__contenido {
+    display: flex;
+    align-items: center;
+    height: var(--alto-header);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.125rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.header__buscar {
+    margin-left: auto;
+}
+
+.menu-control {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    top: var(--alto-header);
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - var(--alto-header));
+    padding: 16px 20px 32px;
+    background-color: var(--color-fondo);
+    overflow-y: auto;
+}
+
+.menu-control:checked ~ .menu {
+    display: block;
+}
+
+.nav__enlace {
+    display: block;
+    padding: 12px 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.nav__enlace:hover {
+    color: var(--color-texto-suave);
+}
+
+.menu__acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+
+/* ===== 4. Hero ===== */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 32px;
+    padding-bottom: 64px;
+}
+
+.hero__etiqueta {
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.hero__titulo {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.hero__descripcion {
+    margin-top: 24px;
+}
+
+.hero__botones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.hero__imagen {
+    width: 100%;
+    border-radius: var(--radio);
+}
+
+
+/* ===== 5. Soluciones ===== */
+
+.soluciones {
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.soluciones__encabezado {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+.soluciones__titulo {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.soluciones__descripcion {
+    max-width: 520px;
+    margin: 24px auto 0;
+}
+
+.soluciones__tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    border-radius: var(--radio);
+    background-color: var(--color-superficie);
+}
+
+.tarjeta__imagen {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.tarjeta__contenido {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 16px 12px 12px;
+}
+
+.tarjeta__titulo {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.tarjeta__subtitulo {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+.tarjeta__lista {
+    margin: 20px 0 40px;
+    padding-left: 16px;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    list-style: disc;
+}
+
+.tarjeta__lista li + li {
+    margin-top: 4px;
+}
+
+/* margin-top: auto alinea los botones aunque el texto tenga distinto largo */
+.tarjeta__boton {
+    margin-top: auto;
+}
+
+
+/* ===== 6. Footer ===== */
+
+.footer {
+    padding: 32px 0;
+}
+
+.footer__contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer__redes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.footer__red {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+}
+
+.footer__red:hover,
+.footer__cookies:hover {
+    color: var(--color-texto-suave);
+}
+
+.footer__legal {
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.footer__cookies {
+    margin-left: 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.footer__region {
+    color: var(--color-texto-suave);
+}
+
+
+/* ===== 7. Media queries (mobile first) ===== */
+
+/* Celulares grandes y tablets */
+@media (min-width: 600px) {
+    .contenedor {
+        padding: 0 32px;
+    }
+
+    .menu {
+        padding: 16px 32px 32px;
+    }
+
+    .hero {
+        padding-top: 48px;
+        padding-bottom: 80px;
+    }
+
+    .hero__titulo {
+        font-size: 3rem;
+    }
+
+    .hero__botones {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .soluciones {
+        padding-top: 40px;
+        padding-bottom: 80px;
+    }
+
+    .soluciones__titulo {
+        font-size: 2.5rem;
+    }
+}
+
+/* Tablets horizontales y notebooks chicas */
+@media (min-width: 900px) {
+    .hero {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 48px;
+        padding-top: 16px;
+    }
+
+    .hero__texto,
+    .hero__imagen {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .soluciones__tarjetas {
+        flex-direction: row;
+    }
+
+    .tarjeta {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* Escritorio: el menú pasa a estar siempre visible */
+@media (min-width: 1200px) {
+    .menu-boton,
+    .menu-control {
+        display: none;
+    }
+
+    .header__contenido {
+        gap: 24px;
+    }
+
+    .menu,
+    .menu-control:checked ~ .menu {
+        display: contents;
+    }
+
+    .nav {
+        order: 1;
+        margin-left: 24px;
+    }
+
+    .nav__lista {
+        display: flex;
+        gap: 28px;
+    }
+
+    .nav__enlace {
+        padding: 8px 0;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .header__buscar {
+        order: 2;
+        margin-left: 0;
+        font-size: 0.875rem;
+    }
+
+    .menu__acciones {
+        order: 3;
+        flex-direction: row;
+        gap: 8px;
+        margin: 0 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .hero__titulo {
+        font-size: 3.5rem;
+    }
+
+    .soluciones__titulo {
+        font-size: 3rem;
+    }
+}
+
+/* Pantallas grandes */
+@media (min-width: 1440px) {
+    .hero__titulo {
+        font-size: 4rem;
+    }
+}
