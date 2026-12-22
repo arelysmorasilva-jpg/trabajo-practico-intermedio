@@ -3,10 +3,11 @@
    1. Variables y estilos base
    2. Componentes reutilizables
    3. Header
-   4. Hero
-   5. Soluciones
-   6. Footer
-   7. Media queries (mobile first)
+   4. Anuncio
+   5. Hero
+   6. Soluciones
+   7. Footer
+   8. Media queries (mobile first)
    ========================================= */
 
 
@@ -182,7 +183,42 @@ a:focus-visible,
 }
 
 
-/* ===== 4. Hero ===== */
+/* ===== 4. Anuncio ===== */
+
+.anuncio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: var(--radio);
+    background: #0F1214 url("../img/anuncio.svg") center / cover no-repeat;
+    font-size: 0.875rem;
+}
+
+.anuncio__etiqueta {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+.anuncio__titulo,
+.anuncio__enlace {
+    font-weight: 600;
+}
+
+.anuncio__enlace {
+    white-space: nowrap;
+}
+
+.anuncio:hover .anuncio__enlace {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* ===== 5. Hero ===== */
 
 .hero {
     display: flex;
@@ -217,13 +253,17 @@ a:focus-visible,
     margin-top: 32px;
 }
 
+/* Imagen como ítem flex: no se achica, y conserva su proporción sin deformarse */
 .hero__imagen {
+    flex: 0 0 auto;
     width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: var(--radio);
 }
 
 
-/* ===== 5. Soluciones ===== */
+/* ===== 6. Soluciones ===== */
 
 .soluciones {
     padding-top: 40px;
@@ -263,7 +303,10 @@ a:focus-visible,
 }
 
 .tarjeta__imagen {
+    flex: 0 0 auto;
     width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     border-radius: 4px;
 }
 
@@ -304,7 +347,7 @@ a:focus-visible,
 }
 
 
-/* ===== 6. Footer ===== */
+/* ===== 7. Footer ===== */
 
 .footer {
     padding: 32px 0;
@@ -354,7 +397,7 @@ a:focus-visible,
 }
 
 
-/* ===== 7. Media queries (mobile first) ===== */
+/* ===== 8. Media queries (mobile first) ===== */
 
 /* Celulares grandes y tablets */
 @media (min-width: 600px) {
@@ -392,6 +435,17 @@ a:focus-visible,
 
 /* Tablets horizontales y notebooks chicas */
 @media (min-width: 900px) {
+    .anuncio {
+        flex-direction: row;
+        align-items: center;
+        min-height: 48px;
+        padding: 8px 16px 8px 20px;
+    }
+
+    .anuncio__enlace {
+        margin-left: auto;
+    }
+
     .hero {
         flex-direction: row;
         align-items: flex-end;
@@ -412,6 +466,12 @@ a:focus-visible,
     .tarjeta {
         flex: 1;
         min-width: 0;
+    }
+
+    /* Footer en una fila: redes a la izquierda, legal al centro, idioma a la derecha */
+    .footer__contenido {
+        flex-direction: row;
+        justify-content: space-between;
     }
 }
 
