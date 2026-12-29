@@ -1,30 +1,17 @@
-/* =========================================
-   Índice
-   1. Variables y estilos base
-   2. Componentes reutilizables
-   3. Header
-   4. Anuncio
-   5. Hero
-   6. Soluciones
-   7. Footer
-   8. Media queries (mobile first)
-   ========================================= */
-
-
-/* ===== 1. Variables y estilos base ===== */
-
+@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap');
 :root {
-    --color-fondo: #000000;
+        --color-fondo: #000000;
     --color-superficie: #1f1f1f;
     --color-superficie-hover: #333333;
     --color-texto: #ffffff;
-    --color-texto-suave: #a8a8a8;
-    --fuente: "Inter", "Roboto", Arial, sans-serif;
+    --color-texto-suave: rgba(255, 255, 255, 0.6);
+    --fuente: "Host Grotesk", sans-serif;
     --radio: 8px;
-    --radio-boton: 999px;
-    --ancho-maximo: 1376px;
-    --alto-header: 64px;
+    --radio-boton: 40px;
+    --ancho-maximo: 1440px;
+    --alto-header: 54px;
 }
+
 
 * {
     margin: 0;
@@ -185,36 +172,71 @@ a:focus-visible,
 
 /* ===== 4. Anuncio ===== */
 
+.contenedor {
+      box-sizing: border-box;
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
 .anuncio {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
-    padding: 12px 16px;
+    padding: 12px 14px 12px 20px;
     border-radius: var(--radio);
-    background: #0F1214 url("../img/anuncio.svg") center / cover no-repeat;
-    font-size: 0.875rem;
+    background-color: #040e1c;
+    color: var(--color-texto);
+    font-size: 14px;
+    text-decoration: none;
+      background-image:
+        radial-gradient(circle at 20% 30%, #ffffff 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 65%, #9cc8ff 0 1px, transparent 2px),
+        radial-gradient(circle at 45% 80%, #ffffff 0 0.5px, transparent 1.5px),
+        radial-gradient(circle at 85% 20%, #ffc9a3 0 1px, transparent 2px),
+        radial-gradient(circle at 50% 50%, rgba(60, 130, 255, 0.25), transparent 60%);
+    background-size: 130px 60px, 170px 75px, 90px 50px, 210px 90px, 100% 100%;
+
 }
 
-.anuncio__etiqueta {
+.anuncio-textos {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    line-height: 23px;
+}
+
+.anuncio-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.anuncio-titulo strong { font-weight: 600; }
+
+.anuncio-etiqueta {
     padding: 2px 8px;
     border-radius: 4px;
-    background-color: var(--color-texto);
-    color: var(--color-fondo);
+    background: #ffffff;
+    color: #000000;
+    line-height: 20px;
 }
 
-.anuncio__titulo,
-.anuncio__enlace {
-    font-weight: 600;
-}
+.anuncio-descripcion { opacity: 0.8; }
 
-.anuncio__enlace {
-    white-space: nowrap;
-}
+.anuncio-link { font-weight: 500; }
 
-.anuncio:hover .anuncio__enlace {
+.anuncio:hover .anuncio-link {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+    .anuncio { flex-wrap: wrap; }
+    .anuncio-textos { flex-basis: 100%; }
 }
 
 
@@ -235,10 +257,10 @@ a:focus-visible,
 }
 
 .hero__titulo {
-    font-size: 2rem;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: 2.25rem;
+    font-weight: 430;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
 }
 
 .hero__descripcion {
@@ -249,17 +271,87 @@ a:focus-visible,
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 30px;
     margin-top: 32px;
 }
 
-/* Imagen como ítem flex: no se achica, y conserva su proporción sin deformarse */
+.hero__botones .boton {
+    gap: 6px;
+}
+
+.hero__botones .bi {
+    font-size: 0.6875rem;
+    -webkit-text-stroke: 0.5px currentColor;
+}
+
+/* Panel cuadrado con fondo azul; la tarjeta queda centrada y nunca se corta */
 .hero__imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex: 0 0 auto;
     width: 100%;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
     border-radius: var(--radio);
+    background:
+        linear-gradient(115deg, transparent 25%, rgba(170, 222, 255, 0.75) 45%, transparent 68%),
+        linear-gradient(165deg, #5aa9f8 0%, #4ab0ff 40%, #1f8df5 70%, #2f6fdc 100%);
+}
+
+.mensaje {
+    width: 84%;
+    padding: 16px 12px 10px 18px;
+    border-radius: 26px;
+    background-color: #ffffff;
+    color: #0d0d0d;
+    font-size: clamp(0.75rem, 1.2vw, 1.0625rem);
+}
+
+.mensaje__texto {
+    line-height: 1.7;
+}
+
+.mensaje__barra {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-top: 12px;
+    white-space: nowrap;
+}
+
+.mensaje__fuente {
+    color: #0285ff;
+}
+
+.mensaje__apps {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.mensaje__apps .bi-chat-square-dots-fill { color: #7c4dff; }
+.mensaje__apps .bi-folder-fill { color: #f5a623; }
+
+/* En celular no entran todos los íconos en una fila */
+@media (max-width: 599px) {
+    .mensaje__apps { display: none; }
+}
+
+.mensaje__microfono {
+    margin-left: auto;
+}
+
+.mensaje__enviar {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #0d0d0d;
+    color: #ffffff;
+    font-size: 1rem;
 }
 
 
@@ -397,6 +489,14 @@ a:focus-visible,
 }
 
 
+.footer__aviso {
+    margin-top: 24px;
+    color: var(--color-texto-suave);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+
 /* ===== 8. Media queries (mobile first) ===== */
 
 /* Celulares grandes y tablets */
@@ -415,12 +515,7 @@ a:focus-visible,
     }
 
     .hero__titulo {
-        font-size: 3rem;
-    }
-
-    .hero__botones {
-        flex-direction: row;
-        flex-wrap: wrap;
+        font-size: 3.25rem;
     }
 
     .soluciones {
@@ -448,7 +543,7 @@ a:focus-visible,
 
     .hero {
         flex-direction: row;
-        align-items: flex-end;
+        align-items: flex-start;
         gap: 48px;
         padding-top: 16px;
     }
@@ -521,8 +616,20 @@ a:focus-visible,
         white-space: nowrap;
     }
 
+    .mensaje__barra {
+        gap: 1.4em;
+    }
+
+    .mensaje__enviar {
+        width: 36px;
+        height: 36px;
+        font-size: 1.25rem;
+    }
+
     .hero__titulo {
-        font-size: 3.5rem;
+        max-width: 9.15em;
+        font-size: min(4rem, 5.1vw);
+        line-height: 1.03;
     }
 
     .soluciones__titulo {
@@ -533,6 +640,6 @@ a:focus-visible,
 /* Pantallas grandes */
 @media (min-width: 1440px) {
     .hero__titulo {
-        font-size: 4rem;
+        font-size: 4.5rem;
     }
 }
