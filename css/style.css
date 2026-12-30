@@ -27,7 +27,7 @@ body {
     font-family: var(--fuente);
     font-size: 1rem;
     line-height: 1.54;
-    letter-spacing:  spacing -0.01em;
+    letter-spacing: -0.01em;
 
 }
 
