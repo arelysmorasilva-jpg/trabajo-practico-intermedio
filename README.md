@@ -11,19 +11,19 @@ Maquetación con HTML y CSS para el curso Programador Web Inicial - Front End De
 
 ## Sobre el diseño
 
-La estructura y la distribución toman como referencia la página indicada en la consigna: https://openai.com/es-419/solutions/use-case/research/
+Maquetación académica basada en la página indicada en la consigna: https://openai.com/es-419/solutions/use-case/research/
 
-La marca "Faro", los textos y las ilustraciones son ficticios y se hicieron para este trabajo. El sitio no tiene relación con OpenAI.
+La marca, los textos y las imágenes de referencia pertenecen a OpenAI. Este sitio no es oficial ni tiene relación con OpenAI.
 
 ## Archivos
 
 - `index.html`: estructura de la página
 - `css/style.css`: estilos y media queries
-- `img/`: logo e ilustraciones en SVG
+- `img/`: imágenes de las tarjetas y favicon
 
 ## Responsive
 
-El diseño es mobile first y cubre de 320px a 2000px, con cortes en 600px, 900px, 1200px y 1440px.
+El diseño es mobile first y cubre de 320px a 2000px, con cortes en 768px, 1024px, 1280px y 1440px.
 
 ## Recursos externos
 
